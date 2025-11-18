@@ -1,6 +1,9 @@
 # trigger-contrato
 Exemplo de triggers de insert, update e delete para contratos
 
+Se o usuário administrador do banco (usuário) estiver fazendo a operação insert,update ou delete, descarta o log
+Para outros, grava na tabela de log, mantendo o histórico dos contratos
+
 ```SQL
 IF NOT EXISTS (SELECT 1 FROM sys.tables WHERE name = 'AlunoContratoLog' AND schema_id = SCHEMA_ID('dbo'))
 BEGIN
